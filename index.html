@@ -17,6 +17,9 @@ body{font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.95;w
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.6;color:var(--navy)}
 h2{font-size:1.65rem;text-align:center;letter-spacing:.08em;margin-bottom:48px}
 h2::after{content:"";display:block;width:36px;height:2px;background:var(--gold);margin:16px auto 0}
+/* 左揃えの見出しは下線も左に揃える */
+h2.left{text-align:left;width:fit-content;margin-bottom:24px}
+h2.left::after{margin:16px auto 0}
 .en{display:block;font-family:var(--serif);font-size:.78rem;letter-spacing:.3em;color:var(--gold);margin-bottom:6px}
 section{padding:88px 0}
 .soft{background:var(--ivory)}
@@ -44,71 +47,49 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .box{background:#fff;border:1px solid var(--line);padding:32px 28px}
 .box ul{padding-left:1.2em;margin:10px 0}
 .box li{margin-bottom:4px}
-.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-size:.85rem;letter-spacing:.2em;padding:2px 16px;margin-bottom:12px}
 .note{font-size:.88rem;color:var(--mute);margin-top:14px}
-.price{width:100%;max-width:720px;margin:0 auto;border-collapse:collapse;background:#fff}
-.price th,.price td{border-bottom:1px solid var(--line);padding:14px 12px;text-align:left;font-size:.95rem}
-.price th{font-family:var(--serif);color:var(--navy);font-weight:500;width:40%}
-.voices{display:grid;gap:24px;max-width:720px;margin:0 auto}
-.v{border:1px solid var(--line);padding:24px 26px;background:#fff}
-.stars{color:var(--gold);letter-spacing:.15em;margin-bottom:6px}
 dl.info{max-width:720px;margin:0 auto 36px;border-top:1px solid var(--line)}
 dl.info div{display:grid;grid-template-columns:8em 1fr;gap:12px;padding:16px 4px;border-bottom:1px solid var(--line)}
 dl.info dt{font-family:var(--serif);color:var(--navy)}
 dl.info dd{min-width:0}
 dl.info a{color:var(--navy);overflow-wrap:anywhere}
-.map{max-width:720px;margin:0 auto;border:1px solid var(--line)}
-.map iframe{display:block;width:100%;height:380px;border:0}
-.maplink{text-align:center;margin-top:24px}
 .final{background:var(--navy);color:#fff;text-align:center;padding:80px 0}
 .final .lead{font-family:var(--serif);font-size:1.4rem;letter-spacing:.1em;margin-bottom:28px;color:#fff}
 .final .btn{background:#fff;color:var(--navy);border-color:#fff}
 .final .btn:hover{background:transparent;color:#fff}
-.final .sub{margin-top:0;font-size:.95rem}
-.final .sub a{color:#fff;margin:0 10px}
 footer{background:#0d1730;color:#aab3c8;text-align:center;font-size:.8rem;padding:20px;letter-spacing:.08em}
+
+/* 求人カード：テキストとマップを左右交互に配置 */
+.jobs{display:grid;grid-template-columns:1fr;gap:28px;max-width:960px;margin:0 auto}
+/* PC：2枚ずつ2段。カードの構図は情報が上・マップが下。2段目は左右を入れ替える */
+@media(min-width:780px){
+  .jobs{grid-template-columns:1fr 1fr;gap:32px}
+  .jobs .job:nth-child(3){order:4}
+  .jobs .job:nth-child(4){order:3}
+}
+.job{background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.job .jtext{padding:28px 28px;flex:1}
+.job .jmap{height:340px;border-top:1px solid var(--line)}
+.job .jmap iframe{display:block;width:100%;height:100%;border:0}
+.job h3{font-size:1.2rem;margin-bottom:6px}
+.job .tag{display:inline-block;font-size:.8rem;letter-spacing:.1em;color:var(--gold);border:1px solid var(--gold);padding:2px 12px;margin-bottom:10px}
+.job dl{display:grid;grid-template-columns:6em 1fr;gap:6px 12px;margin-top:12px;font-size:.95rem}
+.job dt{color:var(--navy);font-family:var(--serif)}
+.job dd{margin:0}
+
+
 @media(max-width:700px){.fv .in{flex-direction:column;gap:32px;padding:56px 24px}.fv h1{font-size:30px}.fv .label{writing-mode:horizontal-tb;margin-left:0}.fv .txt{width:auto;text-align:left;align-self:stretch}.fv .txt .btn{margin-left:0}}
-@media(max-width:520px){section{padding:64px 0}dl.info div{grid-template-columns:1fr;gap:2px}.box{padding:28px 20px}.price th{width:auto}}
-
-
-.fv .in{z-index:1}
-.fv h1,.fv .vt,.fv .label{color:#111!important;text-shadow:0 0 14px rgba(255,255,255,.9)}
-.fv .txt{margin-left:auto;align-self:flex-end;margin-top:0;margin-bottom:0;width:min(380px,40vw);background:none;padding:0;box-shadow:none}
-.fv .intro{color:#111!important;text-shadow:0 0 12px rgba(255,255,255,.9);font-size:clamp(.95rem,1.15vw,1.05rem);margin-bottom:24px}
-.fv .txt .btn{margin-left:0;background:#14213d;color:#fff;border-color:#14213d;width:100%}
-.fv .txt .btn:hover{background:#fff;color:#14213d}
-@media(max-width:700px){.fv .txt{width:auto;margin-top:0;align-self:stretch;margin-bottom:40px}}
-
-.row .pic{max-width:420px;width:100%;justify-self:center;aspect-ratio:auto}
-.row .pic img{width:100%;height:auto;max-height:420px;object-fit:cover;display:block}
-.fv .txt .btn{margin-left:auto}
-.fv .intro{text-align:right}
-.fv{align-items:stretch}
-.fv .in{align-items:flex-start}
-@media(max-width:700px){.fv .in{height:auto}.fv{align-items:center}}
-.fv .txt{position:absolute;right:3%;bottom:8px;margin:0;width:260px;align-self:auto}
-.fv .txt .btn{width:100%}
-@media(max-width:700px){.fv .txt{position:static;width:auto;margin:0 24px 40px}}
-.fv .intro{text-align:left}
-.fv .intro span{display:block;white-space:nowrap;text-align:left}
-.fv .txt{text-align:left}
-
+@media(max-width:520px){section{padding:64px 0}dl.info div{grid-template-columns:1fr;gap:2px}.box{padding:28px 20px}}
 
 .fv .in{z-index:1}
-.fv h1,.fv .vt,.fv .label{color:#111!important;text-shadow:0 0 14px rgba(255,255,255,.9)!important}
-.fv .intro{color:#111!important;text-shadow:0 0 12px rgba(255,255,255,.9)!important}
-.fv .txt .btn{background:#14213d;color:#fff;border-color:#14213d}
-.fv .txt .btn:hover{background:#fff;color:#14213d}
-.jobs{display:grid;gap:24px;max-width:860px;margin:0 auto}.job{background:#fff;border:1px solid var(--line);padding:26px 28px}.job h3{font-size:1.2rem;margin-bottom:6px}.job .tag{display:inline-block;font-size:.8rem;letter-spacing:.1em;color:var(--gold);border:1px solid var(--gold);padding:2px 12px;margin-bottom:10px}.job dl{display:grid;grid-template-columns:6em 1fr;gap:6px 12px;margin-top:12px;font-size:.95rem}.job dt{color:var(--navy);font-family:var(--serif)}.job dd{margin:0}
-.fv .intro span{white-space:normal!important;display:block}
-.fv .txt{width:min(300px,36vw)!important;max-width:calc(100% - 48px)}
-.fv .intro{font-size:clamp(.85rem,1vw,.98rem)}
-
-.fv .txt{position:absolute;left:calc(30vw + 60px);right:auto;bottom:24%;top:auto;width:min(320px,30vw)!important;max-width:none!important;margin:0}
 .fv h1,.fv .vt,.fv .label{color:#fff!important;text-shadow:0 2px 14px rgba(0,0,0,.8)!important}
 .fv .intro{color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.85)!important}
+.fv .txt{position:relative;align-self:center;margin:0 0 0 clamp(16px,2.5vw,40px);width:min(300px,28vw)!important;max-width:none!important;text-align:left}
+.fv .in{gap:clamp(8px,1.2vw,22px)}
 .fv .txt .btn{background:#fff;color:#14213d;border-color:#fff}
 .fv .txt .btn:hover{background:transparent;color:#fff}
+.fv .intro{text-align:left}
+.fv .intro span{display:block;white-space:normal}
 @media(max-width:700px){.fv .txt{position:static;width:auto!important;margin:0 24px 40px!important}}
 </style>
 </head>
@@ -130,7 +111,7 @@ footer{background:#0d1730;color:#aab3c8;text-align:center;font-size:.8rem;paddin
     <div class="pic"><img src="images/01.jpg" alt="店舗受付のイメージ" loading="lazy"></div>
     <div>
       <p class="en">WORK</p>
-      <h2 style="text-align:left;margin-bottom:24px">店舗受付のお仕事</h2>
+      <h2 class="left">店舗受付のお仕事</h2>
       <p>主にクリーニング品の受け渡しなどの簡単なお仕事です。研修があり、未経験の方もご安心ください。研修後も、わからないことはすぐに連絡で対応できるほか、作業マニュアルもあります。</p>
     </div>
   </div>
@@ -138,7 +119,47 @@ footer{background:#0d1730;color:#aab3c8;text-align:center;font-size:.8rem;paddin
 
 <section class="soft" id="jobs"><div class="wrap">
   <h2><span class="en">JOBS</span>募集職種</h2>
-  <div class="jobs"><article class="job"><span class="tag">パート・受付</span><h3>クリーンライン店舗受付スタッフ</h3><p>コープさっぽろ きたみ春光店</p><dl><dt>勤務先</dt><dd>北海道北見市春光町1丁目59</dd><dt>時間</dt><dd>早番 9:00〜14:00 / 遅番 14:00〜19:00(2交代シフト・実働5〜6時間)</dd><dt>勤務</dt><dd>週4〜5日(相談可・週2〜3日希望の方も相談可・シフトにより日曜休みあり)</dd><dt>給与</dt><dd>時給1,131円</dd></dl></article><article class="job"><span class="tag">パート・受付</span><h3>クリーン特急店舗受付スタッフ</h3><p>アークス小泉店</p><dl><dt>勤務先</dt><dd>北海道北見市小泉209-3</dd><dt>時間</dt><dd>早番 10:00〜14:00 / 遅番 14:00〜18:00(2交代シフト・実働4時間)</dd><dt>勤務</dt><dd>週4〜5日(相談可・週2〜3日希望の方も相談可・シフトにより日曜休みあり)</dd><dt>給与</dt><dd>時給1,131円</dd></dl></article><article class="job"><span class="tag">パート・受付</span><h3>クリーンライン店舗受付スタッフ</h3><p>コープさっぽろ 遠軽みなみ店</p><dl><dt>勤務先</dt><dd>北海道紋別郡遠軽町南町3丁目3-12</dd><dt>時間</dt><dd>早番 9:00〜13:30 / 遅番 14:30〜19:00(2交代シフト・実働4〜5時間)</dd><dt>勤務</dt><dd>週3〜5日(相談可・週2〜3日希望の方も相談可・シフトにより日曜休みあり)</dd><dt>給与</dt><dd>時給1,131円</dd></dl></article><article class="job"><span class="tag">パート・工場</span><h3>クリーニング工場内仕上げ作業</h3><p>本社工場</p><dl><dt>勤務先</dt><dd>北海道北見市豊地12-12</dd><dt>時間</dt><dd>8:30(9:30)〜16:40 ※作業時間は入荷点数により変動(休憩90分)</dd><dt>勤務</dt><dd>日曜日(定休日)・GW・お盆・年末年始 他 ※衣替えの時期は多少残業あり</dd><dt>給与</dt><dd>時給1,131円</dd></dl></article></div>
+  <div class="jobs">
+    <article class="job">
+      <div class="jtext">
+        <span class="tag">パート・受付</span>
+        <h3>クリーンライン店舗受付スタッフ</h3>
+        <p>コープさっぽろ きたみ春光店</p>
+        <dl><dt>勤務先</dt><dd>北海道北見市春光町1丁目59</dd><dt>時間</dt><dd>早番 9:00〜14:00 / 遅番 14:00〜19:00(2交代シフト・実働5〜6時間)</dd><dt>勤務</dt><dd>週4〜5日(相談可・週2〜3日希望の方も相談可・シフトにより日曜休みあり)</dd><dt>給与</dt><dd>時給1,131円</dd></dl>
+      </div>
+      <div class="jmap"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2878.5510885838544!2d143.91460577569842!3d43.82367014138911!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f6d51b36b2040a7%3A0x4f3994f98af8acd!2z44Kz44O844OX44GV44Gj44G944KN44GN44Gf44G_5pil5YWJ5bqX!5e0!3m2!1sja!2sjp!4v1797224546053!5m2!1sja!2sjp" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="コープさっぽろ きたみ春光店の地図"></iframe></div>
+    </article>
+
+    <article class="job">
+      <div class="jtext">
+        <span class="tag">パート・受付</span>
+        <h3>クリーン特急店舗受付スタッフ</h3>
+        <p>アークス小泉店</p>
+        <dl><dt>勤務先</dt><dd>北海道北見市小泉209-3</dd><dt>時間</dt><dd>早番 10:00〜14:00 / 遅番 14:00〜18:00(2交代シフト・実働4時間)</dd><dt>勤務</dt><dd>週4〜5日(相談可・週2〜3日希望の方も相談可・シフトにより日曜休みあり)</dd><dt>給与</dt><dd>時給1,131円</dd></dl>
+      </div>
+      <div class="jmap"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2878.3352925113036!2d143.92006687569892!3d43.82814534109916!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f6d512f07445237%3A0xc019b6ac2a356f9c!2z44K544O844OR44O844Ki44O844Kv44K55bCP5rOJ5bqX!5e0!3m2!1sja!2sjp!4v1797224737098!5m2!1sja!2sjp" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="アークス小泉店の地図"></iframe></div>
+    </article>
+
+    <article class="job">
+      <div class="jtext">
+        <span class="tag">パート・受付</span>
+        <h3>クリーンライン店舗受付スタッフ</h3>
+        <p>コープさっぽろ 遠軽みなみ店</p>
+        <dl><dt>勤務先</dt><dd>北海道紋別郡遠軽町南町3丁目3-12</dd><dt>時間</dt><dd>早番 9:00〜13:30 / 遅番 14:30〜19:00(2交代シフト・実働4〜5時間)</dd><dt>勤務</dt><dd>週3〜5日(相談可・週2〜3日希望の方も相談可・シフトにより日曜休みあり)</dd><dt>給与</dt><dd>時給1,131円</dd></dl>
+      </div>
+      <div class="jmap"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2867.6592325083893!2d143.5184201757114!3d44.04909422673607!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f12a12cdc9dffcf%3A0xb7b5d9d452b3ffe1!2z44Kz44O844OX44GV44Gj44G944KNIOmBoOi7veOBv-OBquOBv-W6lw!5e0!3m2!1sja!2sjp!4v1797224663035!5m2!1sja!2sjp" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="コープさっぽろ 遠軽みなみ店の地図"></iframe></div>
+    </article>
+
+    <article class="job">
+      <div class="jtext">
+        <span class="tag">パート・工場</span>
+        <h3>クリーニング工場内仕上げ作業</h3>
+        <p>本社工場</p>
+        <dl><dt>勤務先</dt><dd>北海道北見市豊地12-12</dd><dt>時間</dt><dd>8:30(9:30)〜16:40 ※作業時間は入荷点数により変動(休憩90分)</dd><dt>勤務</dt><dd>日曜日(定休日)・GW・お盆・年末年始 他 ※衣替えの時期は多少残業あり</dd><dt>給与</dt><dd>時給1,131円</dd></dl>
+      </div>
+      <div class="jmap"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2880.3103676558912!2d143.85056747569678!3d43.78717244375604!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f6d57c84aead8fd%3A0xfcab19d7a87bbcd2!2z44ix5oiQ5Lit44Kv44Oq44O844OL44Oz44Kw!5e0!3m2!1sja!2sjp!4v1797224805516!5m2!1sja!2sjp" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="本社工場の地図"></iframe></div>
+    </article>
+  </div>
   <p class="note" style="text-align:center;margin-top:24px">※全職種 時給1,131円 / 社保完備(勤務時間等に応じて)・制服貸与(白シャツ・エプロン)・社員割引(最大50%OFF)・車通勤可(無料駐車場完備)</p>
 </div></section>
 
@@ -147,7 +168,7 @@ footer{background:#0d1730;color:#aab3c8;text-align:center;font-size:.8rem;paddin
     <div class="pic"><img src="images/02.jpg" alt="工場のイメージ" loading="lazy"></div>
     <div>
       <p class="en">FACTORY</p>
-      <h2 style="text-align:left;margin-bottom:24px">工場内の仕上げ作業</h2>
+      <h2 class="left">工場内の仕上げ作業</h2>
       <p>洗い上がったクリーニング品を、機械で仕上げる作業です。未経験者・シニア・主婦(夫)の方、扶養内の方も応募できます。1か月ほどは先輩スタッフが丁寧にお教えします。</p>
     </div>
   </div>
@@ -172,7 +193,7 @@ footer{background:#0d1730;color:#aab3c8;text-align:center;font-size:.8rem;paddin
     <div class="pic"><img src="images/03.jpg" alt="店舗のイメージ" loading="lazy"></div>
     <div>
       <p class="en">ENTRY</p>
-      <h2 style="text-align:left;margin-bottom:24px">応募方法</h2>
+      <h2 class="left">応募方法</h2>
       <p>お電話、または応募フォームから応募できます。</p>
       <p><a href="https://narinaka.com/recruit.html" target="_blank" rel="noopener">求人情報ページを見る</a></p>
     </div>
